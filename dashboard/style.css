@@ -1,0 +1,182 @@
+:root {
+  --bg: #0f1117;
+  --surface: #171a23;
+  --surface-hover: #1d2130;
+  --border: #262b38;
+  --text: #e8eaf0;
+  --muted: #9aa3b8;
+  --accent: #5b8cff;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 48px 24px 72px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: 32px;
+  text-align: center;
+}
+
+/* 卡片布局 */
+.chapters {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.chapter-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.chapter-card__header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.chapter-card__id {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.chapter-card__name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 进度条 */
+.chapter-card__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), #7aa2ff);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.progress__text {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 折叠任务清单 */
+.chapter-card__tasks > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.chapter-card__tasks > summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter-card__tasks > summary::before {
+  content: '▸';
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.chapter-card__tasks[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.chapter-card__tasks[open] > summary {
+  color: var(--text);
+  border-color: var(--accent);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.chapter-card__tasks > summary:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.task-list {
+  margin: 0;
+  padding: 10px 12px;
+  list-style: none;
+  border: 1px solid var(--accent);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: rgba(91, 140, 255, 0.06);
+}
+
+.task {
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.task label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.task input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task input[type='checkbox']:checked + span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
